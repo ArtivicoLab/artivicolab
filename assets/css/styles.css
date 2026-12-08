@@ -3032,12 +3032,15 @@ main::before {
     z-index: 1;
 }
 .xmas-lights svg { display: block; overflow: visible; }
-.xmas-bulb { animation: xmas-glow 6s ease-in-out infinite; }
-.xmas-bulb ellipse:nth-of-type(1) { filter: drop-shadow(0 0 0 var(--c)); }
-/* Breathes, never flashes: one slow swell every six seconds. */
-@keyframes xmas-glow {
-    0%, 100% { opacity: .7; }
-    50%      { opacity: 1; filter: drop-shadow(0 0 4px var(--c)) saturate(1.3); }
+/* Neighbours alternate: half the string lit, half off, then they swap.
+   Eight second cycle, about a second to fade each way, so a bulb changes
+   twice in eight seconds. Slow on purpose, never a flash. */
+.xmas-lit { animation: xmas-swap 8s ease-in-out infinite; }
+.xmas-bulb.is-odd .xmas-lit { animation-delay: -4s; }
+@keyframes xmas-swap {
+    0%, 38%   { opacity: 1; }
+    50%, 88%  { opacity: 0; }
+    100%      { opacity: 1; }
 }
 .xmas-holly {
     display: inline-block;
@@ -3054,7 +3057,8 @@ main::before {
     z-index: -1;
 }
 @media (prefers-reduced-motion: reduce) {
-    .xmas-bulb { animation: none; opacity: 1; }
+    .xmas-lit { animation: none; opacity: 1; }
+    .xmas-bulb.is-odd .xmas-lit { opacity: 0; }
 }
 /* Room for the bulbs to hang over the New Year strip without touching it */
 .is-xmas .ny-inner { padding-top: 26px; }

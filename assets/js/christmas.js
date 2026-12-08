@@ -23,7 +23,15 @@
 
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var SVGNS = 'http://www.w3.org/2000/svg';
-    var BULBS = ['#B5392B', '#2E5944', '#C8860D', '#2F4A7A'];
+    // Each bulb: [glass when off, glass when lit, hot core when lit]. Off is
+    // the flat ink colour of the paper; lit is saturated with a pale core
+    // where the filament burns. Neighbours alternate between the two.
+    var BULBS = [
+        ['#B5392B', '#E8412F', '#FFC2A8'],
+        ['#2E5944', '#2FB36A', '#C9F5D4'],
+        ['#C8860D', '#F5AE1B', '#FFF0B3'],
+        ['#2F4A7A', '#3C7BE6', '#CFE0FF']
+    ];
 
     function el(name, attrs) {
         var n = document.createElementNS(SVGNS, name);
@@ -46,7 +54,10 @@
             var per = small ? 3 : 4;           // bulbs per swag
             var segs = Math.max(2, Math.round(w / span));
             var seg = w / segs;
-            var svg = el('svg', { width: w, height: sag + 22, viewBox: '0 0 ' + w + ' ' + (sag + 22) });
+            var svg = el('svg', { width: w, height: sag + 30, viewBox: '0 0 ' + w + ' ' + (sag + 30) });
+            var defs = el('defs', {}), blur = el('filter', { id: 'xmas-halo', x: '-150%', y: '-150%', width: '400%', height: '400%' });
+            blur.appendChild(el('feGaussianBlur', { stdDeviation: small ? 3 : 4 }));
+            defs.appendChild(blur); svg.appendChild(defs);
             var d = '', i, j, n = 0;
             for (i = 0; i < segs; i++) {
                 var x0 = i * seg, x1 = x0 + seg;
@@ -56,17 +67,25 @@
                     var x = x0 + seg * t;
                     var y = 1 + 2 * (1 - t) * t * sag * 2;
                     var g = el('g', { 'class': 'xmas-bulb', transform: 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ') rotate(' + ((t - 0.5) * -28).toFixed(1) + ')' });
-                    var c = BULBS[n % BULBS.length];
-                    g.style.setProperty('--c', c);
-                    g.style.animationDelay = (-(n * 1.37) % 6).toFixed(2) + 's';
+                    var b = BULBS[n % BULBS.length];
+                    var cy = small ? 7.4 : 8.4, ry = small ? 5 : 6, rx = small ? 3.2 : 3.8;
+                    if (n % 2) g.classList.add('is-odd');
                     g.appendChild(el('rect', { x: -2.2, y: 0, width: 4.4, height: 3.4, rx: 0.8, fill: '#4A453E' }));
-                    g.appendChild(el('ellipse', { cx: 0, cy: small ? 7.4 : 8.4, rx: small ? 3.2 : 3.8, ry: small ? 5 : 6, fill: c }));
-                    g.appendChild(el('ellipse', { cx: -1.1, cy: small ? 6.2 : 7, rx: 0.9, ry: 1.8, fill: 'rgba(255,248,225,.55)' }));
+                    // Off: the flat glass with a faint highlight
+                    g.appendChild(el('ellipse', { cx: 0, cy: cy, rx: rx, ry: ry, fill: b[0] }));
+                    g.appendChild(el('ellipse', { cx: -1.1, cy: cy - 1.4, rx: 0.9, ry: 1.8, fill: 'rgba(255,248,225,.55)' }));
+                    // Lit: halo, bright glass, hot core, sharp highlight, faded in over the top
+                    var lit = el('g', { 'class': 'xmas-lit' });
+                    lit.appendChild(el('circle', { cx: 0, cy: cy, r: ry * 1.7, fill: b[1], filter: 'url(#xmas-halo)', opacity: 0.7 }));
+                    lit.appendChild(el('ellipse', { cx: 0, cy: cy, rx: rx, ry: ry, fill: b[1] }));
+                    lit.appendChild(el('ellipse', { cx: 0, cy: cy + 0.6, rx: rx * 0.55, ry: ry * 0.55, fill: b[2], opacity: 0.85 }));
+                    lit.appendChild(el('ellipse', { cx: -1.2, cy: cy - 1.6, rx: 0.8, ry: 1.6, fill: '#FFFFFF', opacity: 0.8 }));
+                    g.appendChild(lit);
                     svg.appendChild(g);
                     n++;
                 }
             }
-            svg.insertBefore(el('path', { d: d, fill: 'none', stroke: '#2B2724', 'stroke-width': 1.1, opacity: 0.75 }), svg.firstChild);
+            svg.insertBefore(el('path', { d: d, fill: 'none', stroke: '#2B2724', 'stroke-width': 1.1, opacity: 0.75 }), defs.nextSibling);
             wrap.textContent = '';
             wrap.appendChild(svg);
         }

@@ -66,9 +66,12 @@ so it can stay wired in year to year. Preview with `?newyear=1`, or
 resize), a holly sprig after the logo name, and snow on a fixed canvas at
 z-index -1 behind the text. Same season as the New Year strip, 1 December
 to 7 January; preview with `?xmas=1`. Same rules as the runway lights:
-flakes are ink blue because white vanishes on the paper, and bulbs swell
-once every six seconds and never flash. Reduced motion stops the glow and
-turns the snow off. Everything is `pointer-events: none`.
+flakes are ink blue because white vanishes on the paper. Each bulb has
+an off look (flat ink glass) and a lit look (bright glass, hot core,
+blurred halo); neighbours alternate, swapping every four seconds with
+a one second fade. Gradi asked for both looks (2026-12-08). Do not make
+it faster. Reduced motion freezes it half lit, half off, and turns the
+snow off. Everything is `pointer-events: none`.
 
 ## Sounds, the footer beat and sounds.html
 
