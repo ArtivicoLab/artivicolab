@@ -35,7 +35,7 @@
     var BEAT = 0, SWING = 0, BARS = 0, DUR = 0;
     var snareBuf = null, hatBuf = null;
     var current = null, rendering = false, shownMix = null;
-    var DEFAULT_TRACK = 'anthem'; // what a first-time visitor gets in the footer
+    var DEFAULT_TRACK = 'sleigh'; // what a first-time visitor gets in the footer
 
     // Note bank (Hz)
     var N = {

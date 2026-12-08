@@ -59,6 +59,17 @@ flow, covers nothing, and has a close button remembered for the season in
 so it can stay wired in year to year. Preview with `?newyear=1`, or
 `?newyear=midnight` for the last ten seconds.
 
+## Christmas decorations
+
+`assets/js/christmas.js`, styles under the `CHRISTMAS` banner in
+`styles.css`. A string of lights swagged under the header (redrawn on
+resize), a holly sprig after the logo name, and snow on a fixed canvas at
+z-index -1 behind the text. Same season as the New Year strip, 1 December
+to 7 January; preview with `?xmas=1`. Same rules as the runway lights:
+flakes are ink blue because white vanishes on the paper, and bulbs swell
+once every six seconds and never flash. Reduced motion stops the glow and
+turns the snow off. Everything is `pointer-events: none`.
+
 ## Sounds, the footer beat and sounds.html
 
 `assets/js/beats.js` is the whole thing: a Web Audio synth with no samples,
@@ -86,7 +97,7 @@ logDrum, brass, flute, pluck, voice, pad, riser) at beat offsets inside bar `b`:
 - **Anthem**, 92 BPM, rap beat whose hook is a chant asked for as
   "bong bong bong, bong bing bong": bong is a low brass hit with an 808
   under it, bing a whistle. Whistle answer on beat four, fanfare on the
-  turnaround, 16 bars with no intro. The site default.
+  turnaround, 16 bars with no intro. The site default until December 2026.
 - **Anthem II**, 96 BPM, the same chant over a West African ensemble:
   dundun under every bong, djembe in sixteenths, talking drum between the
   calls. 32 bars in four sections that each add weight. Carries
@@ -122,7 +133,7 @@ The first four are 32 bars: four-bar intro, twenty-four full, four-bar breakdown
 with a riser, so the loop point lands as a drop. Whichever track was chosen
 last is remembered in `localStorage` under `artivicolab.track` and the
 footer plays that one on every page. A visitor with no choice stored
-gets `DEFAULT_TRACK`, which is Anthem (Gradi's pick, 2026-09-30). The `--beat` custom property on
+gets `DEFAULT_TRACK`, which is Sleigh for the holidays (Gradi's pick, 2026-12-08; it was Anthem from 2026-09-30). The `--beat` custom property on
 `<html>` is set from the track's tempo, so the mascot bop and the play
 button pulse follow whatever is playing.
 
