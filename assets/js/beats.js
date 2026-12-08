@@ -361,6 +361,20 @@
         });
     }
 
+    // Sleigh bells: a fistful of tiny jingles. Three bright noise bursts a
+    // few milliseconds apart, so each hit shimmers instead of ticking.
+    function sleigh(off, vol) {
+        var t = at(off); if (!live(t)) return;
+        [0, 0.011, 0.024].forEach(function (d, i) {
+            var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+            f.type = 'bandpass'; f.frequency.value = [7200, 9400, 6100][i]; f.Q.value = 4;
+            g.gain.setValueAtTime(0.0001, t + d);
+            g.gain.linearRampToValueAtTime(vol * (1 - i * 0.2), t + d + 0.004);
+            g.gain.exponentialRampToValueAtTime(0.001, t + d + 0.16);
+            s.buffer = hatBuf; s.connect(f); f.connect(g); g.connect(comp); s.start(t + d);
+        });
+    }
+
     // Djembe: kind 'bass' (deep centre hit), 'tone' (open edge), 'slap'
     // (sharp crack). Sine with a pitch drop, plus noise for the slap.
     function djembe(off, vol, kind) {
@@ -703,6 +717,44 @@
         { root: N.G1, low: [N.G3, N.D4, N.G4], high: [N.G5, N.Bb5, N.D6], ping: N.D6 },
         { root: N.Eb1, low: [N.Eb3, N.Bb3, N.Eb4], high: [N.G5, N.Bb5, N.Eb5 * 2], ping: N.Bb5 },
         { root: N.F1, low: [N.F3, N.C4, N.F4], high: [N.A5, N.C6, N.F5 * 2], ping: N.C6 }
+    ];
+
+    // Sleigh: Christmas pop. The hook is the Jingle Bells chorus (James Lord
+    // Pierpont, 1857, public domain), everything around it is original and
+    // only borrows the sound of the season: sleigh bells on every eighth,
+    // glockenspiel doubling the tune, a big two-and-four pop beat, and the
+    // G, Em, C, D changes. Melody notes: [beat, freq, length].
+    var SLEIGH_TUNE = [
+        [[0, N.B4, 1], [1, N.B4, 1], [2, N.B4, 2]],                       // jin-gle bells
+        [[0, N.B4, 1], [1, N.B4, 1], [2, N.B4, 2]],                       // jin-gle bells
+        [[0, N.B4, 1], [1, N.D5, 1], [2, N.G4, 1.5], [3.5, N.A4, 0.5]],   // jin-gle all the
+        [[0, N.B4, 4]],                                                   // way
+        [[0, N.C5, 1], [1, N.C5, 1], [2, N.C5, 1.5], [3.5, N.C5, 0.5]],
+        [[0, N.C5, 1], [1, N.B4, 1], [2, N.B4, 1], [3, N.B4, 0.5], [3.5, N.B4, 0.5]],
+        [[0, N.B4, 1], [1, N.A4, 1], [2, N.A4, 1], [3, N.B4, 1]],
+        [[0, N.A4, 2], [2, N.D5, 2]],
+        [[0, N.B4, 1], [1, N.B4, 1], [2, N.B4, 2]],
+        [[0, N.B4, 1], [1, N.B4, 1], [2, N.B4, 2]],
+        [[0, N.B4, 1], [1, N.D5, 1], [2, N.G4, 1.5], [3.5, N.A4, 0.5]],
+        [[0, N.B4, 4]],
+        [[0, N.C5, 1], [1, N.C5, 1], [2, N.C5, 1.5], [3.5, N.C5, 0.5]],
+        [[0, N.C5, 1], [1, N.B4, 1], [2, N.B4, 1], [3, N.B4, 0.5], [3.5, N.B4, 0.5]],
+        [[0, N.D5, 1], [1, N.D5, 1], [2, N.C5, 1], [3, N.A4, 1]],
+        [[0, N.G4, 4]]
+    ];
+    var SG = { root: N.G2, tri: [N.G3, N.B3, N.D4], top: [N.G4, N.B4, N.D5] };
+    var SC = { root: N.C3, tri: [N.C4, N.E4, N.G4], top: [N.C5, N.E5, N.G5] };
+    var SD = { root: N.D3, tri: [N.D4, N.Gb4, N.A4], top: [N.D5, N.Gb5, N.A5] };
+    var SA = { root: N.A2, tri: [N.A3, N.Db3 * 2, N.E4], top: [N.A4, N.Db3 * 4, N.E5] };
+    var SE = { root: N.E2, tri: [N.E3, N.G3, N.B3], top: [N.E4, N.G4, N.B4] };
+    var SLEIGH_CHORUS = [SG, SG, SG, SG, SC, SG, SA, SD, SG, SG, SG, SG, SC, SG, SD, SG];
+    var SLEIGH_TURN = [SG, SE, SC, SD]; // the doo-wop changes every Christmas record leans on
+    // Original glockenspiel line over the turn, one bar per chord
+    var SLEIGH_GLOCK = [
+        [[0, N.D6, 0.5], [0.5, N.B5, 0.5], [1, N.G5, 0.5], [1.5, N.B5, 0.5], [2, N.D6, 1], [3, N.G6, 1]],
+        [[0, N.E6, 0.5], [0.5, N.B5, 0.5], [1, N.G5, 0.5], [1.5, N.B5, 0.5], [2, N.E6, 1.5], [3.5, N.D6, 0.5]],
+        [[0, N.C6, 0.5], [0.5, N.E6, 0.5], [1, N.G6, 1], [2, N.E6, 0.5], [2.5, N.C6, 0.5], [3, N.E6, 1]],
+        [[0, N.D6, 0.5], [0.5, N.Gb5, 0.5], [1, N.A5, 0.5], [1.5, N.D6, 0.5], [2, N.Gb5 * 2, 2]]
     ];
 
     var TRACKS = [
@@ -1198,6 +1250,64 @@
                     brass(ch.high, 1.5, 0.2, 0.11, 4000); brass(ch.high, 1.75, 0.2, 0.11, 4000);
                     brass(ch.high, 2, 0.2, 0.12, 4000); brass(ch.high, 2.5, 1.2, 0.15, 4200);
                     for (e = 0; e < 8; e++) snare(2 + e * 0.25, 0.14 + e * 0.05);
+                }
+            }
+        },
+        {
+            id: 'sleigh', name: 'Sleigh', bpm: 124, bars: 32, swing: 0.06, bed: null, gain: 1.2,
+            style: 'Christmas pop',
+            blurb: 'Sleigh bells on every eighth, a glockenspiel, a big pop beat and horns. The hook is the Jingle Bells chorus you can sing along to, carried by brass with the glockenspiel an octave above. Between choruses the band rides the old G, E minor, C, D changes with a bell tune of its own, then the last line comes round again to lead back into the top.',
+            bar: function (bar) {
+                var e, ch, tune = null;
+                var intro = bar < 4, chorus = bar >= 4 && bar < 20, turn = bar >= 20 && bar < 28, tag = bar >= 28;
+                if (chorus) { ch = SLEIGH_CHORUS[bar - 4]; tune = SLEIGH_TUNE[bar - 4]; }
+                else if (tag) { ch = SLEIGH_CHORUS[bar - 16]; tune = SLEIGH_TUNE[bar - 16]; }
+                else ch = SLEIGH_TURN[bar % 4];
+                var K = { hi: 130, lo: 48, bend: 0.08, dur: 0.35, click: true };
+
+                // Sleigh bells all the way through, accents on the beat
+                for (e = 0; e < 8; e++) sleigh(e * 0.5 + (e % 2 ? SWING : 0), intro ? 0.18 : (e % 2 ? 0.16 : 0.24));
+                if (bar % 2 === 1) sleigh(3.75, 0.12);
+
+                // The tune: horns carry it, glockenspiel an octave up
+                if (tune) tune.forEach(function (n) {
+                    brass([n[1]], n[0], Math.min(n[2], 1.5) * 0.92, 0.15, 3200);
+                    bell(n[1] * 2, n[0], 0.07);
+                });
+                if (intro || turn) SLEIGH_GLOCK[bar % 4].forEach(function (n) { bell(n[1], n[0], intro ? 0.08 : 0.1); });
+
+                // Drums: kick on one and three, snare and clap like a wall on two and four
+                if (!intro) {
+                    kick(0, 0.7, K); kick(2, 0.64, K);
+                    if (bar % 2 === 1) kick(2.5 + SWING, 0.4, K);
+                    snare(1, 0.55); clap(1, 0.3); snare(3, 0.58); clap(3, 0.32);
+                    hat(1.5 + SWING, 0.08, true); hat(3.5 + SWING, 0.08, true);
+                } else if (bar === 3) {
+                    for (e = 0; e < 8; e++) snare(2 + e * 0.25, 0.1 + e * 0.04);
+                }
+
+                // Bass: root and fifth, the bounce of a sleigh ride
+                if (!intro) {
+                    tone(ch.root, 0, 0.9, 0.36, 'triangle', 500, 0.01);
+                    tone(ch.root * 1.5, 1, 0.45, 0.26, 'triangle', 500, 0.01);
+                    tone(ch.root, 2, 0.9, 0.34, 'triangle', 500, 0.01);
+                    tone(ch.root * 1.5, 3, 0.45, 0.26, 'triangle', 500, 0.01);
+                }
+
+                // Piano-style chord on every offbeat eighth, the Christmas shuffle
+                for (e = 0; e < 4; e++) ch.tri.forEach(function (f) { tone(f, e + 0.5 + SWING, 0.4, 0.045, 'triangle', 2400, 0.005); });
+                // Warm strings under the chorus and the turn
+                if (!intro) pad(ch.tri, 0, 4, 0.05, 1800, false);
+
+                // Horn stabs answer the tune in the turn
+                if (turn) { brass(ch.top, 1.5 + SWING, 0.4, 0.1, 3600); brass(ch.top, 3.5 + SWING, 0.4, 0.09, 3600); }
+
+                // Last bar: horn fanfare and roll back into the top
+                if (bar === 31) {
+                    brass(SG.top, 1, 0.25, 0.11, 4000); brass(SG.top, 1.5, 0.25, 0.11, 4000);
+                    brass(SD.top, 2, 1.5, 0.14, 4200);
+                    for (e = 0; e < 8; e++) snare(2 + e * 0.25, 0.12 + e * 0.05);
+                    riser(2, 2, 0.1);
                 }
             }
         }

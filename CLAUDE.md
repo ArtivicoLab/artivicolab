@@ -48,6 +48,17 @@ which does advance. The departure was confirmed that way: it covers 102,
 167, 269 and 414 pixels in successive three second intervals, which is the
 acceleration curve, not a constant glide.
 
+## New Year greeting
+
+`assets/js/newyear.js`, styles under the `NEW YEAR` banner at the end of
+`styles.css`. A slim strip under the header with a countdown to midnight on
+1 January in the visitor's own time zone, then "Happy New Year" and a
+short confetti burst (skipped under reduced motion). It sits in the page
+flow, covers nothing, and has a close button remembered for the season in
+`artivicolab.newyear.closed`. It only shows from 1 December to 7 January,
+so it can stay wired in year to year. Preview with `?newyear=1`, or
+`?newyear=midnight` for the last ten seconds.
+
 ## Sounds, the footer beat and sounds.html
 
 `assets/js/beats.js` is the whole thing: a Web Audio synth with no samples,
@@ -55,7 +66,7 @@ no libraries and nothing fetched. The footer play button on every page and
 the list on `sounds.html` both drive it. Styles are under the `Sounds page`
 banner in `styles.css`.
 
-Ten loops live in the `TRACKS` table, each a `bar(b)` function that calls
+Eleven loops live in the `TRACKS` table, each a `bar(b)` function that calls
 the shared instruments (kick, snare, clap, hat, shaker, rim, tone, sawBass,
 logDrum, brass, flute, pluck, voice, pad, riser) at beat offsets inside bar `b`:
 
@@ -94,6 +105,14 @@ logDrum, brass, flute, pluck, voice, pad, riser) at beat offsets inside bar `b`:
   chant, a low whistle harmony and an airhorn, which read as "alien" and
   "cemetery". No melody over the chant, no effects. Keep it sparse.
   `airhorn` and `impact` stay in the instrument set, unused by any track.
+- **Sleigh**, 124 BPM, Christmas pop (2026-12-08). The hook is the
+  Jingle Bells chorus, public domain (Pierpont, 1857), on brass with a
+  glockenspiel an octave up. Everything else is original and borrows only
+  the sound of the season: `sleigh` bells on every eighth (an instrument
+  added for it), a two-and-four pop beat, offbeat piano shuffle, and the
+  G, Em, C, D changes with its own bell tune. Do not quote any modern
+  Christmas song, those melodies are under copyright. 32 bars: 4 intro,
+  16 chorus, 8 turn, 4 tag back into the top. Rendered 62.1 s, peak 0.62.
 
 Rumba and Bounce were asked for as short-video music (2026-09-30), so
 they are 16 bars with no intro: the hook lands on beat one. The other
