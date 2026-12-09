@@ -3,8 +3,6 @@
  * Real-world static applications + reusable website templates
  */
 
-const MSHOTS = (url) => `https://s.wp.com/mshots/v1/${encodeURIComponent(url)}?w=1200&h=900`;
-
 const SHOWCASE_WEBSITES = [
     // ───────────────────────── Applications ─────────────────────────
     {
@@ -13,7 +11,7 @@ const SHOWCASE_WEBSITES = [
         "title": "AdCalc",
         "description": "Free, private ad profit & unit-economics calculator for DTC and dropshipping store owners.",
         "url": "https://adcalc.artivicolab.com/",
-        "thumbnail": MSHOTS("https://adcalc.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/adcalc.webp",
         "metadata": {
             "created": "2025",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -27,7 +25,7 @@ const SHOWCASE_WEBSITES = [
         "title": "Btwinus",
         "description": "Real-world static application by ArtivicoLab.",
         "url": "https://btwinus.com/",
-        "thumbnail": MSHOTS("https://btwinus.com/"),
+        "thumbnail": "assets/images/apps/btwinus.webp",
         "metadata": {
             "created": "2025",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -41,7 +39,7 @@ const SHOWCASE_WEBSITES = [
         "title": "Foolscap",
         "description": "Generate, fill, and live-sign contracts in your browser, verified PDF with signing certificate.",
         "url": "https://foolscap.artivicolab.com/",
-        "thumbnail": MSHOTS("https://foolscap.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/foolscap.webp",
         "metadata": {
             "created": "2025",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -55,7 +53,7 @@ const SHOWCASE_WEBSITES = [
         "title": "Hookline",
         "description": "Script short-form video in blocks, timed to your speaking pace.",
         "url": "https://hookline.artivicolab.com/",
-        "thumbnail": MSHOTS("https://hookline.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/hookline.webp",
         "metadata": {
             "created": "2025",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -69,7 +67,7 @@ const SHOWCASE_WEBSITES = [
         "title": "Pressdown",
         "description": "Write Markdown, see the real email render live, copy the HTML and send anywhere.",
         "url": "https://pressdown.artivicolab.com/",
-        "thumbnail": MSHOTS("https://pressdown.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/pressdown.webp",
         "metadata": {
             "created": "2025",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -83,7 +81,7 @@ const SHOWCASE_WEBSITES = [
         "title": "InvoiceMaster",
         "description": "Private, free invoice generator, 12 templates, no signup required.",
         "url": "https://invoicemaster.artivicolab.com/",
-        "thumbnail": MSHOTS("https://invoicemaster.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/invoicemaster.webp",
         "metadata": {
             "created": "2025",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -97,7 +95,7 @@ const SHOWCASE_WEBSITES = [
         "title": "QuizBuffet",
         "description": "Real-world static application by ArtivicoLab.",
         "url": "https://quizbuffet.com/",
-        "thumbnail": MSHOTS("https://quizbuffet.com/"),
+        "thumbnail": "assets/images/apps/quizbuffet.webp",
         "metadata": {
             "created": "2025",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -112,7 +110,7 @@ const SHOWCASE_WEBSITES = [
         "title": "Wedding Planner",
         "description": "Organize wedding events, vendors, guests, and planning details in one place. Your own Google Sheet is the backend.",
         "url": "https://weddingplanner.artivicolab.com/",
-        "thumbnail": MSHOTS("https://weddingplanner.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/weddingplanner.webp",
         "metadata": {
             "created": "2026",
             "technologies": ["HTML", "CSS", "JavaScript", "Google Sheets"],
@@ -127,7 +125,7 @@ const SHOWCASE_WEBSITES = [
         "title": "Events Planner",
         "description": "Organize event details, guests, and logistics in one place. Zero tracking. Your own Google Sheet is the backend.",
         "url": "https://eventsplanner.artivicolab.com/",
-        "thumbnail": MSHOTS("https://eventsplanner.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/eventsplanner.webp",
         "metadata": {
             "created": "2026",
             "technologies": ["HTML", "CSS", "JavaScript", "Google Sheets"],
@@ -142,7 +140,7 @@ const SHOWCASE_WEBSITES = [
         "title": "Task Tracker",
         "description": "Manage and organize tasks and daily activities. Zero tracking. Your own Google Sheet is the backend.",
         "url": "https://tasktracker.artivicolab.com/",
-        "thumbnail": MSHOTS("https://tasktracker.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/tasktracker.webp",
         "metadata": {
             "created": "2026",
             "technologies": ["HTML", "CSS", "JavaScript", "Google Sheets"],
@@ -157,7 +155,7 @@ const SHOWCASE_WEBSITES = [
         "title": "Life Planner",
         "description": "Organize personal goals and life activities. Zero tracking. Your own Google Sheet is the backend.",
         "url": "https://lifeplanner.artivicolab.com/",
-        "thumbnail": MSHOTS("https://lifeplanner.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/lifeplanner.webp",
         "metadata": {
             "created": "2026",
             "technologies": ["HTML", "CSS", "JavaScript", "Google Sheets"],
@@ -172,7 +170,7 @@ const SHOWCASE_WEBSITES = [
         "title": "Budget Planner",
         "description": "Plan your money, income, bills, expenses, transactions, savings, debt payoff, and net worth. Your own Google Sheet is the backend.",
         "url": "https://budget.artivicolab.com/",
-        "thumbnail": MSHOTS("https://budget.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/budget.webp",
         "metadata": {
             "created": "2026",
             "technologies": ["HTML", "CSS", "JavaScript", "Google Sheets"],
@@ -187,7 +185,7 @@ const SHOWCASE_WEBSITES = [
         "title": "Social Planner",
         "description": "Plan your social media content, ideas, a monthly calendar, and a posting schedule. Your own Google Sheet is the backend.",
         "url": "https://social.artivicolab.com/",
-        "thumbnail": MSHOTS("https://social.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/social.webp",
         "metadata": {
             "created": "2026",
             "technologies": ["HTML", "CSS", "JavaScript", "Google Sheets"],
@@ -201,7 +199,7 @@ const SHOWCASE_WEBSITES = [
         "title": "Number Lab",
         "description": "Georgia Lottery number generator (Mega Millions) with 15 model predictions.",
         "url": "https://lottery.artivicolab.com/",
-        "thumbnail": MSHOTS("https://lottery.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/lottery.webp",
         "metadata": {
             "created": "2026",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -215,7 +213,7 @@ const SHOWCASE_WEBSITES = [
         "title": "GA Pawns",
         "description": "Compare licensed Georgia pawn shops, title pawns, and gold buyers by rating, reviews, and specialty.",
         "url": "https://pawns.artivicolab.com/",
-        "thumbnail": MSHOTS("https://pawns.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/pawns.webp",
         "metadata": {
             "created": "2026",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -226,10 +224,10 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 113,
         "category": "application",
-        "title": "GA Lawyers",
+        "title": "Local Lawyer Lookup",
         "description": "Browse 5,178 law firms and attorneys across Georgia by city, county, ZIP, or practice area.",
-        "url": "https://lawyers.artivicolab.com/",
-        "thumbnail": MSHOTS("https://lawyers.artivicolab.com/"),
+        "url": "https://locallawyerlookup.com/",
+        "thumbnail": "assets/images/apps/locallawyerlookup.webp",
         "metadata": {
             "created": "2026",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -243,7 +241,7 @@ const SHOWCASE_WEBSITES = [
         "title": "GA Contractors",
         "description": "Find licensed Georgia builders by trade, city, county, or ZIP.",
         "url": "https://gac.artivicolab.com/",
-        "thumbnail": MSHOTS("https://gac.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/gac.webp",
         "metadata": {
             "created": "2026",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -257,7 +255,7 @@ const SHOWCASE_WEBSITES = [
         "title": "GA Spas",
         "description": "Georgia's spa & wellness directory. Discover vetted day spas, med spas, and massage studios.",
         "url": "https://ga.spas.artivicolab.com/",
-        "thumbnail": MSHOTS("https://ga.spas.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/ga-spas.webp",
         "metadata": {
             "created": "2026",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -271,7 +269,7 @@ const SHOWCASE_WEBSITES = [
         "title": "Lingala",
         "description": "A daily phrase from home for Congolese everywhere, wrapped in a beautifully designed culture card.",
         "url": "https://lingala.artivicolab.com/",
-        "thumbnail": MSHOTS("https://lingala.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/lingala.webp",
         "metadata": {
             "created": "2026",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -285,7 +283,7 @@ const SHOWCASE_WEBSITES = [
         "title": "PricePrint",
         "description": "Your personal grocery price memory. Detect fake sales, shrinkflation, and track personal inflation.",
         "url": "https://priceprint.artivicolab.com/",
-        "thumbnail": MSHOTS("https://priceprint.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/priceprint.webp",
         "metadata": {
             "created": "2026",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -299,7 +297,7 @@ const SHOWCASE_WEBSITES = [
         "title": "ProxForm",
         "description": "GDPR-proof medical intake forms, 100% browser-only, peer-to-peer, no server.",
         "url": "https://proxform.artivicolab.com/",
-        "thumbnail": MSHOTS("https://proxform.artivicolab.com/"),
+        "thumbnail": "assets/images/apps/proxform.webp",
         "metadata": {
             "created": "2025",
             "technologies": ["HTML", "CSS", "JavaScript"],

@@ -73,6 +73,22 @@ a one second fade. Gradi asked for both looks (2026-12-08). Do not make
 it faster. Reduced motion freezes it half lit, half off, and turns the
 snow off. Everything is `pointer-events: none`.
 
+## App screenshots
+
+The "Experiments, shipped" cards use screenshots stored in
+`assets/images/apps/`, 800x600 WebP, one per app, named from the
+host. They used to be WordPress mShots URLs fetched live, which started
+showing a grey question mark on the live site (2026-12-09). Live iframes
+were tried and dropped: twenty-one full apps loading on the homepage, and
+each one counted as a visit in that app's analytics.
+
+To refresh them, drive headless Chrome over the DevTools protocol at
+1200x900, wait about seven seconds of real time (budget and lifeplanner
+show a loading screen before that), click any Decline / Reject / Skip
+button so cookie banners and welcome dialogs are not in the shot, then
+scale to 800x600 and save as WebP. When adding an app, add its screenshot
+the same way rather than pointing at a screenshot service.
+
 ## Sounds, the footer beat and sounds.html
 
 `assets/js/beats.js` is the whole thing: a Web Audio synth with no samples,
