@@ -6,6 +6,20 @@
 const SHOWCASE_WEBSITES = [
     // ───────────────────────── Applications ─────────────────────────
     {
+        "id": 122,
+        "category": "application",
+        "title": "OfflinePixels",
+        "description": "29 free image, PDF, and file tools that run entirely in your browser. Convert, compress, merge, and split without uploading a thing.",
+        "url": "https://offlinepixels.com/",
+        "thumbnail": "assets/images/apps/offlinepixels.webp",
+        "metadata": {
+            "created": "2026",
+            "technologies": ["HTML", "CSS", "JavaScript"],
+            "organization": "ArtivicoLab",
+            "type": "File conversion tools"
+        }
+    },
+    {
         "id": 101,
         "category": "application",
         "title": "AdCalc",
