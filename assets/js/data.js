@@ -8,6 +8,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 122,
         "category": "application",
+        "glance": "File tools that never upload",
         "title": "OfflinePixels",
         "description": "29 free image, PDF, and file tools that run entirely in your browser. Convert, compress, merge, and split without uploading a thing.",
         "url": "https://offlinepixels.com/",
@@ -22,6 +23,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 101,
         "category": "application",
+        "glance": "Ad profit calculator for store owners",
         "title": "AdCalc",
         "description": "Free, private ad profit & unit-economics calculator for DTC and dropshipping store owners.",
         "url": "https://adcalc.artivicolab.com/",
@@ -36,6 +38,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 102,
         "category": "application",
+        "glance": "Private chat by link, no account",
         "title": "Btwinus",
         "description": "Real-world static application by ArtivicoLab.",
         "url": "https://btwinus.com/",
@@ -50,6 +53,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 103,
         "category": "application",
+        "glance": "Contracts you fill and sign in the browser",
         "title": "Foolscap",
         "description": "Generate, fill, and live-sign contracts in your browser, verified PDF with signing certificate.",
         "url": "https://foolscap.artivicolab.com/",
@@ -64,6 +68,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 104,
         "category": "application",
+        "glance": "Scripts for short-form video",
         "title": "Hookline",
         "description": "Script short-form video in blocks, timed to your speaking pace.",
         "url": "https://hookline.artivicolab.com/",
@@ -78,6 +83,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 105,
         "category": "application",
+        "glance": "Markdown into email newsletters",
         "title": "Pressdown",
         "description": "Write Markdown, see the real email render live, copy the HTML and send anywhere.",
         "url": "https://pressdown.artivicolab.com/",
@@ -92,6 +98,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 106,
         "category": "application",
+        "glance": "Free invoice generator",
         "title": "InvoiceMaster",
         "description": "Private, free invoice generator, 12 templates, no signup required.",
         "url": "https://invoicemaster.artivicolab.com/",
@@ -106,6 +113,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 107,
         "category": "application",
+        "glance": "Practice tests for certifications",
         "title": "QuizBuffet",
         "description": "Real-world static application by ArtivicoLab.",
         "url": "https://quizbuffet.com/",
@@ -120,6 +128,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 120,
         "category": "application",
+        "glance": "Wedding plans on your own Google Sheet",
         "subcategory": "planner",
         "title": "Wedding Planner",
         "description": "Organize wedding events, vendors, guests, and planning details in one place. Your own Google Sheet is the backend.",
@@ -135,6 +144,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 119,
         "category": "application",
+        "glance": "Events on your own Google Sheet",
         "subcategory": "planner",
         "title": "Events Planner",
         "description": "Organize event details, guests, and logistics in one place. Zero tracking. Your own Google Sheet is the backend.",
@@ -150,6 +160,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 117,
         "category": "application",
+        "glance": "Tasks on your own Google Sheet",
         "subcategory": "planner",
         "title": "Task Tracker",
         "description": "Manage and organize tasks and daily activities. Zero tracking. Your own Google Sheet is the backend.",
@@ -165,6 +176,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 116,
         "category": "application",
+        "glance": "Life planner on your own Google Sheet",
         "subcategory": "planner",
         "title": "Life Planner",
         "description": "Organize personal goals and life activities. Zero tracking. Your own Google Sheet is the backend.",
@@ -180,6 +192,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 118,
         "category": "application",
+        "glance": "Budget on your own Google Sheet",
         "subcategory": "planner",
         "title": "Budget Planner",
         "description": "Plan your money, income, bills, expenses, transactions, savings, debt payoff, and net worth. Your own Google Sheet is the backend.",
@@ -195,6 +208,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 121,
         "category": "application",
+        "glance": "Content calendar on your own Google Sheet",
         "subcategory": "planner",
         "title": "Social Planner",
         "description": "Plan your social media content, ideas, a monthly calendar, and a posting schedule. Your own Google Sheet is the backend.",
@@ -210,6 +224,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 115,
         "category": "application",
+        "glance": "Lottery number generator",
         "title": "Number Lab",
         "description": "Georgia Lottery number generator (Mega Millions) with 15 model predictions.",
         "url": "https://lottery.artivicolab.com/",
@@ -224,6 +239,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 114,
         "category": "application",
+        "glance": "Georgia pawn shop directory",
         "title": "GA Pawns",
         "description": "Compare licensed Georgia pawn shops, title pawns, and gold buyers by rating, reviews, and specialty.",
         "url": "https://pawns.artivicolab.com/",
@@ -238,6 +254,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 113,
         "category": "application",
+        "glance": "Find a lawyer near you",
         "title": "Local Lawyer Lookup",
         "description": "Browse 5,178 law firms and attorneys across Georgia by city, county, ZIP, or practice area.",
         "url": "https://locallawyerlookup.com/",
@@ -252,6 +269,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 112,
         "category": "application",
+        "glance": "Georgia contractor directory",
         "title": "GA Contractors",
         "description": "Find licensed Georgia builders by trade, city, county, or ZIP.",
         "url": "https://gac.artivicolab.com/",
@@ -266,10 +284,11 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 111,
         "category": "application",
-        "title": "GA Spas",
-        "description": "Georgia's spa & wellness directory. Discover vetted day spas, med spas, and massage studios.",
-        "url": "https://ga.spas.artivicolab.com/",
-        "thumbnail": "assets/images/apps/ga-spas.webp",
+        "glance": "Spa directory, going nationwide",
+        "title": "UnwindMap",
+        "description": "A spa and wellness directory going nationwide. Find day spas, med spas, and massage studios near you.",
+        "url": "https://unwindmap.com/",
+        "thumbnail": "assets/images/apps/unwindmap.webp",
         "metadata": {
             "created": "2026",
             "technologies": ["HTML", "CSS", "JavaScript"],
@@ -280,6 +299,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 110,
         "category": "application",
+        "glance": "A Lingala phrase a day",
         "title": "Lingala",
         "description": "A daily phrase from home for Congolese everywhere, wrapped in a beautifully designed culture card.",
         "url": "https://lingala.artivicolab.com/",
@@ -294,6 +314,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 109,
         "category": "application",
+        "glance": "Grocery price tracker",
         "title": "PricePrint",
         "description": "Your personal grocery price memory. Detect fake sales, shrinkflation, and track personal inflation.",
         "url": "https://priceprint.artivicolab.com/",
@@ -308,6 +329,7 @@ const SHOWCASE_WEBSITES = [
     {
         "id": 108,
         "category": "application",
+        "glance": "Private medical intake forms",
         "title": "ProxForm",
         "description": "GDPR-proof medical intake forms, 100% browser-only, peer-to-peer, no server.",
         "url": "https://proxform.artivicolab.com/",

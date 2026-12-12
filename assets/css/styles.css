@@ -3063,3 +3063,165 @@ main::before {
 /* Room for the bulbs to hang over the New Year strip without touching it */
 .is-xmas .ny-inner { padding-top: 26px; }
 @media (max-width: 640px) { .is-xmas .ny-inner { padding-top: 22px; } }
+
+/* ============================================================
+   YEAR AT A GLANCE
+   Tab on the top edge of the sticky footer, from
+   assets/js/glance.js. Opens a recap of the shipped apps.
+   ============================================================ */
+.glance-tab {
+    position: fixed;
+    right: 24px;
+    bottom: var(--glance-foot, 58px);
+    z-index: 91;
+    padding: 6px 14px 5px;
+    border: 1px solid var(--rule-strong);
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    background: var(--paper-card);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 -3px 10px rgba(26, 24, 22, .08);
+}
+.glance-tab span { display: inline-block; margin-left: 4px; color: var(--accent); transition: transform .25s ease; }
+.glance-tab[aria-expanded="true"] span { transform: rotate(180deg); }
+.glance-tab:hover, .glance-tab:focus-visible { background: var(--paper); color: var(--accent-deep); }
+
+.glance {
+    position: fixed;
+    right: 24px;
+    bottom: calc(var(--glance-foot, 58px) + 30px);
+    z-index: 92;
+    width: min(440px, calc(100vw - 32px));
+    max-height: min(68vh, 620px);
+    display: flex;
+    flex-direction: column;
+    background: var(--paper-card);
+    border: 1px solid var(--rule-strong);
+    border-radius: 10px;
+    box-shadow: 0 18px 50px rgba(26, 24, 22, .22), 0 2px 6px rgba(26, 24, 22, .08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+}
+.glance.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .25s ease, transform .25s ease;
+}
+.glance-head {
+    position: relative;
+    padding: 18px 48px 14px 22px;
+    border-bottom: 1px solid var(--rule);
+}
+.glance-kicker {
+    margin: 0 0 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+.glance-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.1;
+    color: var(--ink);
+}
+.glance-sum { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+.glance-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.glance-close:hover, .glance-close:focus-visible { background: var(--rule); color: var(--ink); }
+.glance-body { overflow-y: auto; padding: 4px 22px 18px; overscroll-behavior: contain; }
+.glance-year {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 16px 0 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--rule-strong);
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--ink);
+}
+.glance-year i {
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+.glance-list { list-style: none; margin: 0; padding: 0; }
+.glance-list li {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    grid-template-areas: "n name new" "n what what";
+    column-gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--rule);
+}
+.glance-list li:last-child { border-bottom: 0; }
+.glance-n {
+    grid-area: n;
+    padding-top: 2px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+}
+.glance-name {
+    grid-area: name;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+    text-decoration: none;
+}
+.glance-name:hover, .glance-name:focus-visible { color: var(--accent-deep); text-decoration: underline; }
+.glance-what { grid-area: what; font-size: 13px; color: var(--ink-soft); }
+.glance-new {
+    grid-area: new;
+    align-self: center;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--accent);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+.glance-foot {
+    margin: 16px 0 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-soft);
+}
+@media (max-width: 640px) {
+    .glance-tab { right: 12px; font-size: 10px; padding: 5px 10px 4px; }
+    .glance { right: 16px; left: 16px; width: auto; max-height: 62vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .glance, .glance.is-open, .glance-tab span { transition: none; }
+}

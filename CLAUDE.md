@@ -89,6 +89,19 @@ button so cookie banners and welcome dialogs are not in the shot, then
 scale to 800x600 and save as WebP. When adding an app, add its screenshot
 the same way rather than pointing at a screenshot service.
 
+## Year at a glance
+
+`assets/js/glance.js`, styles under `YEAR AT A GLANCE` in `styles.css`. A
+tab sits on the top edge of the sticky footer (its offset follows the
+footer's height, which changes as the footer wraps) and opens a recap of
+every shipped app in launch order, grouped by the year in
+`metadata.created`, each with its one-line `glance` field from `data.js`.
+Order is the app id, which follows launch order (checked against when
+each id first appeared in git). Pages without `data.js` load it on first
+open. Same season as the greeting and the lights, 1 December to 7
+January; preview with `?glance=1`. When you add an app, give it the next
+id and a `glance` line and it appears here on its own.
+
 ## Sounds, the footer beat and sounds.html
 
 `assets/js/beats.js` is the whole thing: a Web Audio synth with no samples,
