@@ -6,6 +6,21 @@
 const SHOWCASE_WEBSITES = [
     // ───────────────────────── Applications ─────────────────────────
     {
+        "id": 125,
+        "category": "application",
+        "glance": "Who made my meat? USDA plant lookup",
+        "title": "MeatLookup",
+        "description": "Type the EST number from a meat, poultry or egg package to see which plant made it. Farmers can find USDA-inspected processors near them.",
+        "url": "https://meatlookup.com/",
+        "thumbnail": "assets/images/apps/meatlookup.webp",
+        "metadata": {
+            "created": "2026",
+            "technologies": ["HTML", "CSS", "JavaScript"],
+            "organization": "ArtivicoLab",
+            "type": "Food origin lookup"
+        }
+    },
+    {
         "id": 124,
         "category": "application",
         "glance": "Find stores that take EBT near you",
