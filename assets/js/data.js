@@ -6,6 +6,36 @@
 const SHOWCASE_WEBSITES = [
     // ───────────────────────── Applications ─────────────────────────
     {
+        "id": 124,
+        "category": "application",
+        "glance": "Find stores that take EBT near you",
+        "title": "EBTNearby",
+        "description": "Find stores that take EBT (SNAP) by ZIP code, city or county, from supermarkets to farmers markets. Updated weekly from public USDA data.",
+        "url": "https://ebtnearby.com/",
+        "thumbnail": "assets/images/apps/ebtnearby.webp",
+        "metadata": {
+            "created": "2026",
+            "technologies": ["HTML", "CSS", "JavaScript"],
+            "organization": "ArtivicoLab",
+            "type": "SNAP retailer directory"
+        }
+    },
+    {
+        "id": 123,
+        "category": "application",
+        "glance": "Trucking company safety records, decoded",
+        "title": "DOTDecoded",
+        "description": "Look up any trucking company by name, USDOT or MC number and get a plain-English safety report from public FMCSA records.",
+        "url": "https://dotdecoded.com/",
+        "thumbnail": "assets/images/apps/dotdecoded.webp",
+        "metadata": {
+            "created": "2026",
+            "technologies": ["HTML", "CSS", "JavaScript"],
+            "organization": "ArtivicoLab",
+            "type": "Trucking safety records"
+        }
+    },
+    {
         "id": 122,
         "category": "application",
         "glance": "File tools that never upload",
