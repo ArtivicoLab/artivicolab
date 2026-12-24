@@ -1310,6 +1310,16 @@
                     riser(2, 2, 0.1);
                 }
             }
+        },
+        {
+            // The one recorded track: an MP3, not a bar function. Fetched the
+            // first time it is played, then looped like the others. Mastered
+            // about four times louder than the synth tracks (RMS 0.42 against
+            // about 0.1), so its gain brings it down to sit level with them.
+            id: 'farmer', name: "The Farmer's Call", bpm: 104, file: 'assets/audio/the-farmers-call.mp3', gain: 0.4,
+            style: 'Whistle, from MeatLookup',
+            blurb: 'The theme song of MeatLookup, our lookup for who made your meat. A whistled call and nothing else, the kind you would send across a field at the end of the day.',
+            bar: function () {}
         }
     ];
 
@@ -1455,6 +1465,21 @@
     }
     function mixByNumber(n) { n = Math.max(1, Math.min(100, parseInt(n, 10) || 1)); return getMixes()[n - 1]; }
 
+    // "104 BPM · Lo-fi boom-bap": the line under a track's name everywhere.
+    function metaLine(t) { return t.bpm + ' BPM · ' + t.style; }
+
+    // Recorded tracks: fetch and decode once, keep the buffer.
+    var fileBufs = {};
+    async function fileBuffer(t, c) {
+        if (fileBufs[t.id]) return fileBufs[t.id];
+        var res = await fetch(t.file);
+        if (!res.ok) throw new Error('fetch ' + res.status);
+        var data = await res.arrayBuffer();
+        var buf = await new Promise(function (ok, bad) { c.decodeAudioData(data, ok, bad); });
+        fileBufs[t.id] = buf;
+        return buf;
+    }
+
     function trackById(id) {
         if (id && id.indexOf('mix-') === 0) return mixByNumber(id.slice(4));
         for (var i = 0; i < TRACKS.length; i++) if (TRACKS[i].id === id) return TRACKS[i];
@@ -1463,7 +1488,8 @@
     }
     function loadTrack(t) {
         current = t;
-        BEAT = 60 / t.bpm; BARS = t.bars; SWING = t.swing; DUR = BARS * 4 * BEAT;
+        BEAT = 60 / t.bpm; BARS = t.bars || 1; SWING = t.swing || 0; DUR = BARS * 4 * BEAT;
+        if (t.file && fileBufs[t.id]) DUR = fileBufs[t.id].duration;
         // Beat-timed CSS (the mascot bop) follows the tempo of the chosen track.
         document.documentElement.style.setProperty('--beat', BEAT.toFixed(4) + 's');
     }
@@ -1481,6 +1507,7 @@
     }
 
     function pump() {
+        if (current.file) return; // a recording loops itself
         while (nextBarTime < ctx.currentTime + LOOKAHEAD) {
             scheduleBar(curBar, nextBarTime);
             nextBarTime += 4 * BEAT;
@@ -1494,7 +1521,7 @@
         if (btn) {
             btn.setAttribute('aria-label', on ? 'Pause ' + current.name : 'Play ' + current.name);
             btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-            btn.title = current.name + ' · ' + current.bpm + ' BPM';
+            btn.title = current.name + ' · ' + metaLine(current);
         }
         document.documentElement.classList.toggle('sound-playing', on);
         var isMix = current.id.indexOf('mix-') === 0;
@@ -1579,6 +1606,7 @@
             L.master.gain.linearRampToValueAtTime(0, now + fade);
         } catch (e) { /* ignore */ }
         if (L.bed) { try { L.bed.stop(ctx.currentTime + fade + 0.1); } catch (e) { /* ignore */ } }
+        if (L.src) { try { L.src.stop(ctx.currentTime + fade + 0.1); } catch (e) { /* ignore */ } }
         setTimeout(function () {
             try { L.out.disconnect(); } catch (e) { /* ignore */ }
             try { L.master.disconnect(); } catch (e) { /* ignore */ }
@@ -1599,12 +1627,18 @@
             var c = getCtx();
             try { await c.resume(); } catch (e) { /* ignore */ }
             if (c.state !== 'running' || playing) return false;
+            var fileBuf = null;
+            if (current.file) {
+                try { fileBuf = await fileBuffer(current, c); } catch (e) { return false; }
+                if (playing) return false;
+                DUR = fileBuf.duration;
+            }
             try { localStorage.setItem('artivicolab.beats', 'on'); } catch (e) { /* ignore */ }
 
             kill(false);
 
             var chain = buildChain(c);
-            var L = { master: chain.master, comp: chain.comp, out: chain.out, analyser: null, streamDest: null, router: null, bed: null, ticker: null };
+            var L = { master: chain.master, comp: chain.comp, out: chain.out, analyser: null, streamDest: null, router: null, bed: null, src: null, ticker: null };
             master = L.master; comp = L.comp;
 
             // A tap on the output so callers can tell real sound from silence.
@@ -1644,6 +1678,14 @@
 
             startTime = c.currentTime + 0.3;
             nextBarTime = startTime; curBar = 0;
+            if (fileBuf) {
+                // Straight into the track gain and limiter: it is already
+                // mixed, so the compressor the synth instruments share is skipped.
+                L.src = c.createBufferSource();
+                L.src.buffer = fileBuf; L.src.loop = true;
+                L.src.connect(L.master);
+                L.src.start(startTime);
+            }
             run = L;
             pump();
 
@@ -1748,6 +1790,12 @@
 
     async function download(id, el) {
         var t = trackById(id);
+        if (t.file) {
+            var fa = document.createElement('a');
+            fa.href = t.file; fa.download = 'artivicolab-' + t.id + '-' + t.file.split('/').pop();
+            document.body.appendChild(fa); fa.click(); fa.remove();
+            return;
+        }
         var label = el ? el.textContent : '';
         if (el) { el.disabled = true; el.textContent = 'Rendering…'; }
         try {
@@ -1780,8 +1828,18 @@
         var chev = wrap.querySelector('.beats-chevron');
         if (chev) chev.setAttribute('aria-expanded', yes ? 'true' : 'false');
         if (yes) {
+            // Fill the space above the footer and no more: the menu opens
+            // upward, so its height is the room between the play button and
+            // the bottom of the sticky header (which sits above the footer
+            // and would hide the menu's top), less a margin that also clears
+            // anything hanging off the header, like the Christmas lights.
+            var hd = document.querySelector('.header');
+            var ceiling = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0;
+            var room = wrap.getBoundingClientRect().top - 12 - ceiling - 28;
+            menu.style.maxHeight = Math.max(180, room) + 'px';
             var cur = menu.querySelector('.is-current');
             if (cur && document.activeElement !== btn) cur.focus();
+            else if (cur) cur.scrollIntoView({ block: 'nearest' });
         }
     }
 
@@ -1800,13 +1858,15 @@
 
         menu = document.createElement('div');
         menu.className = 'beats-menu'; menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', 'Sounds');
-        var html = '<p class="beats-menu-title">Pick a sound</p>';
+        // The tracks scroll between a fixed title and link, so the menu
+        // fits on a phone however many tracks there are.
+        var html = '<p class="beats-menu-title">Pick a sound</p><div class="beats-menu-list">';
         TRACKS.forEach(function (t) {
             html += '<button type="button" role="menuitemradio" aria-checked="false" data-track-pick="' + t.id + '">' +
                 '<span class="beats-menu-name">' + t.name + '</span>' +
-                '<span class="beats-menu-meta">' + t.bpm + ' BPM · ' + t.style + '</span></button>';
+                '<span class="beats-menu-meta">' + metaLine(t) + '</span></button>';
         });
-        html += '<a class="beats-menu-more ink-link" href="sounds.html">All sounds, with downloads</a>';
+        html += '</div><a class="beats-menu-more ink-link" href="sounds.html">All sounds, with downloads</a>';
         menu.innerHTML = html;
         wrap.appendChild(menu);
 

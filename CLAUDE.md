@@ -104,12 +104,13 @@ id and a `glance` line and it appears here on its own.
 
 ## Sounds, the footer beat and sounds.html
 
-`assets/js/beats.js` is the whole thing: a Web Audio synth with no samples,
-no libraries and nothing fetched. The footer play button on every page and
+`assets/js/beats.js` is the whole thing: a Web Audio synth with no samples
+and no libraries. One exception, The Farmer's Call below, is a recording
+fetched only when someone plays it. The footer play button on every page and
 the list on `sounds.html` both drive it. Styles are under the `Sounds page`
 banner in `styles.css`.
 
-Eleven loops live in the `TRACKS` table, each a `bar(b)` function that calls
+Twelve tracks live in the `TRACKS` table, each a `bar(b)` function that calls
 the shared instruments (kick, snare, clap, hat, shaker, rim, tone, sawBass,
 logDrum, brass, flute, pluck, voice, pad, riser) at beat offsets inside bar `b`:
 
@@ -156,6 +157,18 @@ logDrum, brass, flute, pluck, voice, pad, riser) at beat offsets inside bar `b`:
   G, Em, C, D changes with its own bell tune. Do not quote any modern
   Christmas song, those melodies are under copyright. 32 bars: 4 intro,
   16 chorus, 8 turn, 4 tag back into the top. Rendered 62.1 s, peak 0.62.
+- **The Farmer's Call**, id `farmer`, the MeatLookup theme song (whistle
+  only), added 2026-12-23. The one recorded track: `file:
+  'assets/audio/the-farmers-call.mp3'` instead of a bar function, a 57 s
+  MP3 that is byte-for-byte the copy meatlookup.com serves. `start()`
+  fetches and decodes it on first play (cached in `fileBufs`), loops it
+  with an `AudioBufferSourceNode` straight into the track gain and
+  limiter (skipping the instrument compressor, since it is already
+  mixed), and `pump()` skips it. Its 104 BPM was measured from onset
+  autocorrelation, so the mascot bop follows it. Mastered at RMS 0.42,
+  about four times the synth tracks, hence `gain: 0.4`. Download hands
+  over the MP3 itself, not a WAV. Do not edit it in the MeatLookup repo
+  from here; that site has its own copy.
 
 Rumba and Bounce were asked for as short-video music (2026-09-30), so
 they are 16 bars with no intro: the hook lands on beat one. The other

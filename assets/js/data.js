@@ -6,6 +6,21 @@
 const SHOWCASE_WEBSITES = [
     // ───────────────────────── Applications ─────────────────────────
     {
+        "id": 126,
+        "category": "application",
+        "glance": "How popular is your name, year by year",
+        "title": "NameSince",
+        "description": "Every US baby name since 1880. Type a first name to see how many babies got it each year, when it peaked, and how it is doing now.",
+        "url": "https://namesince.com/",
+        "thumbnail": "assets/images/apps/namesince.webp",
+        "metadata": {
+            "created": "2026",
+            "technologies": ["HTML", "CSS", "JavaScript"],
+            "organization": "ArtivicoLab",
+            "type": "Baby name history"
+        }
+    },
+    {
         "id": 125,
         "category": "application",
         "glance": "Who made my meat? USDA plant lookup",
