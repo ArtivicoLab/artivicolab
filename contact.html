@@ -1,19 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WMW68GE9TM"></script>
+    <!-- Google tag (gtag.js), owner switch first. See CLAUDE.md "Owner switch (GA4)" -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-WMW68GE9TM');
+      (function () {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+        var KEY = 'owner-gradi-7429';
+        try {
+          var q = new URLSearchParams(location.search);
+          if (q.has(KEY)) {
+            if (q.get(KEY) === 'off') localStorage.removeItem(KEY);
+            else localStorage.setItem(KEY, '1');
+            q.delete(KEY);
+            var rest = q.toString();
+            history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+          }
+          if (localStorage.getItem(KEY)) return;
+          if (!/^(www\.)?artivicolab\.com$/.test(location.hostname) && !localStorage.getItem('ga-local')) return;
+        } catch (e) { return; }
+        var g = document.createElement('script');
+        g.async = true;
+        g.src = 'https://www.googletagmanager.com/gtag/js?id=G-WMW68GE9TM';
+        document.head.appendChild(g);
+        gtag('js', new Date());
+        gtag('config', 'G-WMW68GE9TM');
+      })();
     </script>
+
 
     <meta charset="UTF-8">
     <!-- IP-GATE:START Visitor Scan demo, launched by the visitor. See CLAUDE.md -->
-    <script src="assets/js/ip-gate.js?v=20261225-0941"></script>
+    <script src="assets/js/ip-gate.js?v=20261225-1554"></script>
     <!-- IP-GATE:END -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Contact ArtivicoLab, Atlanta, Georgia–based web developer and programmer. Get in touch about static web apps, landing pages, or website templates.">
@@ -31,7 +49,7 @@
     <link rel="canonical" href="https://artivicolab.com/contact.html">
     <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/normalize.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261225-0941">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261225-1554">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -134,8 +152,8 @@
         </div>
     </footer>
 
-    <script src="assets/js/script.js?v=20261225-0941"></script>
-    <script src="assets/js/hamburger.js?v=20261225-0941"></script>
+    <script src="assets/js/script.js?v=20261225-1554"></script>
+    <script src="assets/js/hamburger.js?v=20261225-1554"></script>
     <script>
       // Submit hands the message to the visitor's mail app via mailto:.
       // If no mail app picks it up, a Gmail compose link and copy option appear.
@@ -186,10 +204,10 @@
         });
       })();
     </script>
-    <script src="assets/js/gate.js?v=20261225-0941"></script>
-    <script src="assets/js/beats.js?v=20261225-0941"></script>
-    <script src="assets/js/newyear.js?v=20261225-0941"></script>
-    <script src="assets/js/christmas.js?v=20261225-0941"></script>
-    <script src="assets/js/glance.js?v=20261225-0941"></script>
+    <script src="assets/js/gate.js?v=20261225-1554"></script>
+    <script src="assets/js/beats.js?v=20261225-1554"></script>
+    <script src="assets/js/newyear.js?v=20261225-1554"></script>
+    <script src="assets/js/christmas.js?v=20261225-1554"></script>
+    <script src="assets/js/glance.js?v=20261225-1554"></script>
 </body>
 </html>

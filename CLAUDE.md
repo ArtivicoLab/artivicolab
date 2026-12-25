@@ -2,6 +2,8 @@
 
 Notes for whoever (human or Claude) works on this repo next.
 
+**Analytics:** before touching Google Analytics, a page head or adding a page, read "Owner switch (GA4)" below. Every page must keep its inline owner check before the tag loads.
+
 ## Runway lights
 
 Approach lighting down both page gutters, at the end of `styles.css` under
@@ -101,6 +103,42 @@ each id first appeared in git). Pages without `data.js` load it on first
 open. Same season as the greeting and the lights, 1 December to 7
 January; preview with `?glance=1`. When you add an app, give it the next
 id and a `glance` line and it appears here on its own.
+
+## Owner switch (GA4)
+
+The GA4 tag (`G-WMW68GE9TM`) is not a plain `<script async src>` tag. Each
+page's `<head>` starts with one inline script (the block under the comment
+`Google tag (gtag.js), owner switch first`) that decides whether to inject
+gtag.js at all. It is copied by hand into all ten `*.html` pages (there is
+no build step and no 404 page); change one, change all.
+
+- **The switch.** Open any page with
+  `https://artivicolab.com/?owner-gradi-7429` and this browser stores
+  localStorage `owner-gradi-7429` = `1`; from then on gtag.js is never
+  added on this device, so there is no request to googletagmanager.com or
+  google-analytics.com and nothing is counted.
+  `https://artivicolab.com/?owner-gradi-7429=off` removes the flag. The
+  parameter is stripped from the address with `history.replaceState`
+  before anything else runs. Per browser: each phone and browser needs it
+  once; clearing site data undoes it. Nothing visible changes for anyone.
+- **Live host only.** gtag.js loads only on `artivicolab.com` and
+  `www.artivicolab.com`, never on localhost, previews or copies. A browser
+  test that needs GA hits elsewhere can opt in with localStorage
+  `ga-local` = `1`.
+- **No-op gtag.** `window.dataLayer` and `window.gtag` are always defined
+  first, so code calling `gtag()` never throws when the tag is skipped.
+  Nothing in `assets/js` calls it today.
+- **Rule for future work.** Any new page, template or GA/tag change must
+  keep this inline check before the tag loads (copy the block from
+  `index.html`). Never add a second GA or GTM loader, or a
+  `<script src="https://www.googletagmanager.com/...">` tag, that skips it.
+- **Verify.** `grep -c owner-gradi-7429 *.html` gives 1 per page and
+  `grep -n 'script async src="https://www.googletagmanager' *.html` gives
+  nothing. Then in headless Chrome, with requests to
+  `googletagmanager.com`/`google-analytics.com` counted (and the host
+  emulated as artivicolab.com, for example with `page.route`): a normal
+  visit loads the tag; `?owner-gradi-7429` and two more pages load 0;
+  `?owner-gradi-7429=off` loads it again; localhost never loads it.
 
 ## Sounds, the footer beat and sounds.html
 
