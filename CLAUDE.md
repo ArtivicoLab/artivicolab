@@ -118,8 +118,8 @@ no build step and no 404 page); change one, change all.
   added on this device, so there is no request to googletagmanager.com or
   google-analytics.com and nothing is counted.
   `https://artivicolab.com/?owner-gradi-7429=off` removes the flag. The
-  parameter is stripped from the address with `history.replaceState`
-  before anything else runs. Per browser: each phone and browser needs it
+  parameter stays in the address bar, on purpose (never strip it with
+  `history.replaceState`), so the owner can see the switch was taken. Per browser: each phone and browser needs it
   once; clearing site data undoes it. Nothing visible changes for anyone.
 - **Live host only.** gtag.js loads only on `artivicolab.com` and
   `www.artivicolab.com`, never on localhost, previews or copies. A browser
