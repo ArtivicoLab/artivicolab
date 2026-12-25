@@ -6,6 +6,21 @@
 const SHOWCASE_WEBSITES = [
     // ───────────────────────── Applications ─────────────────────────
     {
+        "id": 127,
+        "category": "application",
+        "glance": "What your member of Congress spends",
+        "title": "MemberSpending",
+        "description": "Look up any member of Congress by name or ZIP. See how they vote, what their office spends, staff pay, bills and campaign money.",
+        "url": "https://memberspending.com/",
+        "thumbnail": "assets/images/apps/memberspending.webp",
+        "metadata": {
+            "created": "2026",
+            "technologies": ["HTML", "CSS", "JavaScript"],
+            "organization": "ArtivicoLab",
+            "type": "Congress spending lookup"
+        }
+    },
+    {
         "id": 126,
         "category": "application",
         "glance": "How popular is your name, year by year",
