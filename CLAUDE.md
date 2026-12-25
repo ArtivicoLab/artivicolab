@@ -2,7 +2,7 @@
 
 Notes for whoever (human or Claude) works on this repo next.
 
-**Analytics:** before touching Google Analytics, a page head or adding a page, read "Owner switch (GA4)" below. Every page must keep its inline owner check before the tag loads.
+**Analytics:** before touching Google Analytics, a page head or adding a page, read "Owner switch (GA4)" and "Cookie banner and consent" below. Every page must keep its inline owner check and Consent Mode defaults before the tag loads, the `consent.js` script and the footer "Cookie settings" link.
 
 ## Runway lights
 
@@ -127,7 +127,7 @@ no build step and no 404 page); change one, change all.
   `ga-local` = `1`.
 - **No-op gtag.** `window.dataLayer` and `window.gtag` are always defined
   first, so code calling `gtag()` never throws when the tag is skipped.
-  Nothing in `assets/js` calls it today.
+  Only `assets/js/consent.js` calls it (consent updates).
 - **Rule for future work.** Any new page, template or GA/tag change must
   keep this inline check before the tag loads (copy the block from
   `index.html`). Never add a second GA or GTM loader, or a
@@ -139,6 +139,55 @@ no build step and no 404 page); change one, change all.
   emulated as artivicolab.com, for example with `page.route`): a normal
   visit loads the tag; `?owner-gradi-7429` and two more pages load 0;
   `?owner-gradi-7429=off` loads it again; localhost never loads it.
+
+## Cookie banner and consent
+
+Added 2026-12-25 (owner: "we need banner for artivico"). Same rules as the
+other ArtivicoLab sites (EBTNearby decision, 2026-12-22).
+
+- **Consent Mode v2 defaults** sit in each page's inline head script, after
+  the owner and live-host checks and before gtag.js is added: one
+  `gtag('consent','default')` for the EEA, UK and Switzerland (`region`
+  list, QuizBuffet's list plus `CH`) with `analytics_storage`,
+  `ad_storage`, `ad_user_data`, `ad_personalization` all denied; one for
+  everyone else with analytics granted and the three ad signals denied (no
+  ads here); both `wait_for_update: 500`. Then a saved choice in
+  localStorage `artivicolab.consent` (`granted` or `denied`) is restored
+  with `gtag('consent','update')`. The same script sets `<html data-ga>`
+  only when gtag.js actually loads.
+- **Banner:** `assets/js/consent.js` (loaded with `defer` on every page),
+  styles under `COOKIE BANNER` at the end of `styles.css` (site tokens only,
+  so light and dark follow `prefers-color-scheme`). It shows on every first
+  visit, everywhere, until a choice is saved; never without `data-ga` (owner
+  flag, localhost, previews). Text: "We use Google Analytics to count
+  visits. It saves small cookies, with no name or contact details." then,
+  when the browser time zone is in Europe (every `Europe/*` zone plus the
+  Atlantic islands, Cyprus and the EU outermost regions, EBTNearby's
+  `needsConsent` list) "Nothing is counted until you tap Accept.", else
+  "Tap Decline to stop it.", and a Privacy link. Two equal buttons:
+  Accept updates `analytics_storage` to granted and saves `granted`;
+  Decline updates it to denied, saves `denied` and deletes the `_ga` and
+  `_ga_*` cookies. `role="dialog"`, `aria-label`, 44px buttons, focus ring,
+  hidden in print.
+- **Placement:** a fixed card, full width with 12px margins on phones,
+  bottom left at 420px from 700px wide. The script sets its `bottom` to the
+  fixed footer's height plus 16px (ResizeObserver, the footer wraps), so it
+  never covers the footer or shifts the page (CLS from the banner 0; the
+  existing 0.10 to 0.16 comes from the Christmas lights and New Year strip).
+- **Footer link:** "Cookie settings" (`data-consent-open`, inside
+  `span.cookie-settings`, shown only on `html[data-ga]`) reopens the banner
+  and focuses Decline; after a choice focus returns to the link. The added
+  link made the one-line footer about 1330px wide, so the footer container
+  is 1400px max and wraps below 1400px (it used to clip "All rights
+  reserved" at 1280 and under already).
+- **Privacy page:** `privacy.html` "What we collect" and "Cookies" say the
+  same in plain words. Keep them in step with any change here.
+- **Measured 2026-12-25** (headless Chrome, 390x844 and 1440x900): banner
+  text and buttons 14.46:1 light, 13.17:1 dark.
+- **Rule for future work:** every new page that loads GA gets the full head
+  block from `index.html` (owner switch, consent defaults, restore,
+  `data-ga`), the `consent.js` script tag and the footer "Cookie settings"
+  link. Never load gtag.js without the defaults in front of it.
 
 ## Sounds, the footer beat and sounds.html
 

@@ -19,6 +19,15 @@
           if (localStorage.getItem(KEY)) return;
           if (!/^(www\.)?artivicolab\.com$/.test(location.hostname) && !localStorage.getItem('ga-local')) return;
         } catch (e) { return; }
+        // Consent Mode v2, see CLAUDE.md "Cookie banner and consent"
+        var ASK = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 };
+        gtag('consent', 'default', Object.assign({ analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] }, ASK));
+        gtag('consent', 'default', Object.assign({ analytics_storage: 'granted' }, ASK));
+        try {
+          var c = localStorage.getItem('artivicolab.consent');
+          if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c });
+        } catch (e) {}
+        document.documentElement.setAttribute('data-ga', '');
         var g = document.createElement('script');
         g.async = true;
         g.src = 'https://www.googletagmanager.com/gtag/js?id=G-WMW68GE9TM';
@@ -31,7 +40,7 @@
 
     <meta charset="UTF-8">
     <!-- IP-GATE:START Visitor Scan demo, launched by the visitor. See CLAUDE.md -->
-    <script src="assets/js/ip-gate.js?v=20261225-1554"></script>
+    <script src="assets/js/ip-gate.js?v=20261225-1608"></script>
     <!-- IP-GATE:END -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Privacy policy for ArtivicoLab, what data we collect, how we use it, and your rights.">
@@ -48,7 +57,7 @@
     <link rel="canonical" href="https://artivicolab.com/privacy.html">
     <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/normalize.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261225-1554">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261225-1608">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
@@ -96,7 +105,8 @@
             <p class="lede">The short version. The applications ArtivicoLab publishes are private by default. Some run entirely in your browser. Newer ones use <strong>your own Google Sheet</strong> as the backend, so the lab never sees your data. The specifics for artivicolab.com itself are below.</p>
 
             <h2>What we collect on this site</h2>
-            <p>artivicolab.com uses <strong>Google Analytics</strong> to see how many people visit and which pages they read. Analytics uses cookies to count unique visitors and referrers. We do not receive names, emails, or any personally identifying information from Analytics.</p>
+            <p>artivicolab.com uses <strong>Google Analytics</strong> to see how many people visit and which pages they read. Analytics saves small cookies to count unique visitors and where they came from. We do not receive names, emails, or any other contact details from Analytics.</p>
+            <p><strong>Your choice.</strong> On your first visit a small box asks you to Accept or Decline. In the European Union, the UK and Switzerland nothing is counted until you tap Accept. Everywhere else visits are counted unless you tap Decline. Decline stops the counting and deletes the Analytics cookies on this site. Your answer is kept in your own browser, and you can change it any time with <strong>Cookie settings</strong> at the bottom of every page. No advertising signals are ever turned on.</p>
             <p>Screenshots of the listed applications are stored on this site and served from artivicolab.com. Viewing them sends no request to any outside service.</p>
 
             <h2>The contact form</h2>
@@ -114,7 +124,7 @@
             <p>Check each app's own notice for specifics.</p>
 
             <h2>Cookies</h2>
-            <p>The only cookies set by artivicolab.com are Google Analytics measurement cookies. No advertising cookies. No cross-site tracking. Turning off cookies (or using a browser like Brave or an ad-blocker) opts you out of analytics. The site continues to work.</p>
+            <p>The only cookies set by artivicolab.com are Google Analytics measurement cookies (<code>_ga</code> and <code>_ga_</code> followed by an ID), and only once counting is allowed. No advertising cookies. No cross-site tracking. Tapping Decline, turning off cookies, or using a browser like Brave or an ad-blocker opts you out of analytics. The site keeps working either way.</p>
 
             <h2>Data retention & your rights</h2>
             <p>We keep contact-form messages only as long as needed to respond to them. We do not sell, rent, or share personal data with third parties. Under GDPR, CCPA, and similar frameworks, you can request that we delete a message you sent us. Email the lab via the <a href="contact.html" class="ink-link">contact page</a> and reference the original message.</p>
@@ -144,18 +154,21 @@
                 <a href="privacy.html" class="ink-link">Privacy</a>
                 <span class="sep">&middot;</span>
                 <a href="terms.html" class="ink-link">Terms</a>
+                <span class="cookie-settings"><span class="sep">&middot;</span>
+                <a href="#" class="ink-link" data-consent-open>Cookie settings</a></span>
                 <span class="sep">&middot;</span>
                 <a href="#" class="ink-link" data-gate-open>All rights reserved</a>
             </p>
         </div>
     </footer>
 
-    <script src="assets/js/script.js?v=20261225-1554"></script>
-    <script src="assets/js/hamburger.js?v=20261225-1554"></script>
-    <script src="assets/js/gate.js?v=20261225-1554"></script>
-    <script src="assets/js/beats.js?v=20261225-1554"></script>
-    <script src="assets/js/newyear.js?v=20261225-1554"></script>
-    <script src="assets/js/christmas.js?v=20261225-1554"></script>
-    <script src="assets/js/glance.js?v=20261225-1554"></script>
+    <script src="assets/js/script.js?v=20261225-1608"></script>
+    <script src="assets/js/hamburger.js?v=20261225-1608"></script>
+    <script src="assets/js/gate.js?v=20261225-1608"></script>
+    <script src="assets/js/beats.js?v=20261225-1608"></script>
+    <script src="assets/js/newyear.js?v=20261225-1608"></script>
+    <script src="assets/js/christmas.js?v=20261225-1608"></script>
+    <script src="assets/js/glance.js?v=20261225-1608"></script>
+    <script src="assets/js/consent.js?v=20261225-1608" defer></script>
 </body>
 </html>

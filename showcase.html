@@ -19,6 +19,15 @@
           if (localStorage.getItem(KEY)) return;
           if (!/^(www\.)?artivicolab\.com$/.test(location.hostname) && !localStorage.getItem('ga-local')) return;
         } catch (e) { return; }
+        // Consent Mode v2, see CLAUDE.md "Cookie banner and consent"
+        var ASK = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 };
+        gtag('consent', 'default', Object.assign({ analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] }, ASK));
+        gtag('consent', 'default', Object.assign({ analytics_storage: 'granted' }, ASK));
+        try {
+          var c = localStorage.getItem('artivicolab.consent');
+          if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c });
+        } catch (e) {}
+        document.documentElement.setAttribute('data-ga', '');
         var g = document.createElement('script');
         g.async = true;
         g.src = 'https://www.googletagmanager.com/gtag/js?id=G-WMW68GE9TM';
@@ -31,7 +40,7 @@
     
     <meta charset="UTF-8">
     <!-- IP-GATE:START Visitor Scan demo, launched by the visitor. See CLAUDE.md -->
-    <script src="assets/js/ip-gate.js?v=20261225-1554"></script>
+    <script src="assets/js/ip-gate.js?v=20261225-1608"></script>
     <!-- IP-GATE:END -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Preview a website template from ArtivicoLab's collection, with metadata and a live in-page demo.">
@@ -50,7 +59,7 @@
     <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/images/logo.svg">
     <link rel="stylesheet" href="assets/css/normalize.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261225-1554">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261225-1608">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -134,20 +143,23 @@
                 <a href="privacy.html" class="ink-link">Privacy</a>
                 <span class="sep">&middot;</span>
                 <a href="terms.html" class="ink-link">Terms</a>
+                <span class="cookie-settings"><span class="sep">&middot;</span>
+                <a href="#" class="ink-link" data-consent-open>Cookie settings</a></span>
                 <span class="sep">&middot;</span>
                 <a href="#" class="ink-link" data-gate-open>All rights reserved</a>
             </p>
         </div>
     </footer>
 
-    <script src="assets/js/data.js?v=20261225-1554"></script>
-    <script src="assets/js/protection.js?v=20261225-1554"></script>
-    <script src="assets/js/script.js?v=20261225-1554"></script>
-    <script src="assets/js/hamburger.js?v=20261225-1554"></script>
-    <script src="assets/js/gate.js?v=20261225-1554"></script>
-    <script src="assets/js/beats.js?v=20261225-1554"></script>
-    <script src="assets/js/newyear.js?v=20261225-1554"></script>
-    <script src="assets/js/christmas.js?v=20261225-1554"></script>
-    <script src="assets/js/glance.js?v=20261225-1554"></script>
+    <script src="assets/js/data.js?v=20261225-1608"></script>
+    <script src="assets/js/protection.js?v=20261225-1608"></script>
+    <script src="assets/js/script.js?v=20261225-1608"></script>
+    <script src="assets/js/hamburger.js?v=20261225-1608"></script>
+    <script src="assets/js/gate.js?v=20261225-1608"></script>
+    <script src="assets/js/beats.js?v=20261225-1608"></script>
+    <script src="assets/js/newyear.js?v=20261225-1608"></script>
+    <script src="assets/js/christmas.js?v=20261225-1608"></script>
+    <script src="assets/js/glance.js?v=20261225-1608"></script>
+    <script src="assets/js/consent.js?v=20261225-1608" defer></script>
 </body>
 </html>
